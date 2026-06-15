@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<title>CPU Takt Simulator</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        margin-top: 50px;
+    }
+
+    #output {
+        margin-top: 20px;
+        font-size: 20px;
+        padding: 20px;
+        border: 2px solid black;
+        width: 60%;
+        margin-left: auto;
+        margin-right: auto;
+        min-height: 60px;
+    }
+
+    #counter {
+        margin-top: 20px;
+        font-size: 18px;
+    }
+
+    button {
+        font-size: 18px;
+        padding: 10px 20px;
+        cursor: pointer;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>CPU Takt Simulator</h1>
+
+<button id="btn">Takt: Nächster Befehl</button>
+
+<div id="counter">Befehle ausgeführt: 0</div>
+<div id="output">Start...</div>
+
+<script>
+let step = 0;
+let instructionCount = 0;
+
+let A = 0;
+let B = 0;
+let C = 0;
+
+let operation = "";
+let factor = 1;
+
+function randomInt() {
+    return Math.floor(Math.random() * 10) + 1;
+}
+
+function randomOperation() {
+    const ops = ["ADD", "SUB", "MUL"];
+    return ops[Math.floor(Math.random() * ops.length)];
+}
+
+function resetCycle() {
+    step = 0;
+    A = 0;
+    B = 0;
+    C = 0;
+}
+
+function nextStep() {
+    step++;
+    instructionCount++;
+
+    let text = "";
+
+    // EINGABE
+    if (step === 1) {
+        A = randomInt();
+        text = "EINGABE: Setze A = " + A;
+    }
+    else if (step === 2) {
+        B = randomInt();
+        text = "EINGABE: Setze B = " + B;
+
+        // Operation wird NACH Eingabe festgelegt
+        operation = randomOperation();
+        factor = randomInt();
+    }
+
+    // VERARBEITUNG 1
+    else if (step === 3) {
+
+        if (operation === "ADD") {
+            C = A + B;
+            text = "VERARBEITUNG: C = A + B";
+        }
+        else if (operation === "SUB") {
+            C = A - B;
+            text = "VERARBEITUNG: C = A - B";
+        }
+        else if (operation === "MUL") {
+            C = A * B;
+            text = "VERARBEITUNG: C = A * B";
+        }
+    }
+
+    // VERARBEITUNG 2 (zusätzliche Variation)
+    else if (step === 4) {
+        C = C * factor;
+        text = "VERARBEITUNG: C = C * " + factor;
+    }
+
+    // AUSGABE
+    else if (step === 5) {
+        text = "AUSGABE: Gib C aus";
+    }
+
+    // NEUER ZYKLUS
+    else {
+        text = "🔄 Neuer CPU-Zyklus startet...";
+        resetCycle();
+    }
+
+    document.getElementById("output").innerText = text;
+    document.getElementById("counter").innerText =
+        "Befehle ausgeführt: " + instructionCount;
+}
+
+document.getElementById("btn").addEventListener("click", nextStep);
+</script>
+
+</body>
+</html>
